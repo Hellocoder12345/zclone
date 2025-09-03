@@ -1,11 +1,13 @@
-const {Schema} = require("mongoose");
-const { OrdersSchema } = require("../model/OrdersModel");
+const mongoose = require('mongoose');
+const { Schema } = mongoose;
 
-const PositionsSchema = new Schema({
-    name:String,
-    qty:Number,
-    price:Number,
-    mode:String,
+const OrdersSchema = new Schema({
+    // Define your order fields here, example:
+    symbol: String,
+    quantity: Number,
+    price: Number,
+    status: String,
+    createdAt: { type: Date, default: Date.now }
 });
 
 module.exports = { OrdersSchema };
